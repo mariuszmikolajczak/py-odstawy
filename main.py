@@ -28,11 +28,11 @@ Converts Mounjaro doses from higher‑strength pens and reports equivalent draw 
     AVAILABLE_PENS = {2.5, 5, 7.5, 10, 12.5, 15}
     # This reflects the dosage quantity indicated by the manufacturer per one injection pen
     DOSES_PER_PEN = 4
-    # The amount clicks per one full dose, e.g. pen strength 5mg 60clicks = 5mg injection
+    # The amount clicks per one full dose, e.g., pen strength 5mg 60 clicks = 5mg injection
     CLICKS_PER_DOSE = 60
     # The amount clicks per 1 ml
     CLICKS_PER_ONE_ML = 100
-    # The amount extra doses in pen
+    # The amount extra doses in a pen
     EXTRA_DOSES_PER_PEN = 1
     RED = "\033[31m"
     GREEN = "\033[32m"
@@ -111,7 +111,7 @@ class Validator:
         return not bool(self.errors)
 
     def print_pretty_errors(self):
-        # This is just to show how to use while, in real world scenario we shouldn't consume errors from class var
+        # This is just to show how to use while; in a real world scenario we shouldn't consume errors from class var
         while self.errors:
             error = self.errors.pop(0)
             print(f"{Config.RED}{error['message']}{Config.RESET}")
@@ -145,7 +145,7 @@ class Validator:
     def _include(value, available):
         return value in available
 
-# Calculate how many clicks for desired dose, doses count and injection volume for given pen strength
+# Calculate how many clicks for a desired dose, doses count and injection volume for given pen strength
 class DoseCalculator:
     def __init__(self, input_data):
         self.input_data = input_data
@@ -157,17 +157,17 @@ class DoseCalculator:
             injection_volume=self._desired_injection_volume
         )
 
-    # How many desired doses are in one manufacturer dose
+    # Counts how many desired doses are in one manufacturer dose
     @cached_property
     def _desired_doses_in_original_dose(self):
         return self.input_data.strength / self.input_data.dose
 
-    # How many clicks on selected pen strength to get desire injection dose
+    # Counts how many clicks on selected pen strength to get a desire injection dose
     @cached_property
     def _desired_dose_clicks(self):
         return Config.CLICKS_PER_DOSE / self._desired_doses_in_original_dose
 
-    # How many desired doses are in one injection pen
+    # Counts how many desired doses are in one injection pen
     @cached_property
     def _desired_doses_in_pen(self):
         return self._desired_doses_in_original_dose * Config.DOSES_PER_PEN
@@ -249,7 +249,7 @@ def main():
     logger.debug("Input data parsed")
     logger.debug(input_data)
 
-    # If data aren't correct, end script here and show error messages
+    # If data aren't correct, end a script here and show error messages
     validator = Validator(input_data)
     if not validator.validate():
         logger.debug("Validation failed")
@@ -267,13 +267,13 @@ def main():
     logger.debug("Extra dose calculated")
     logger.debug(extra_doses)
 
-    # If pen cost data are present calculate dose cost
+    # If pen cost data present calculate dose cost
     dose_cost = CostCalculator(input_data.cost, calculated_data.doses_count).call() if input_data.cost else None
     logger.debug("Dose cost calculated")
     logger.debug(dose_cost)
     logger.debug(f"Output formatting using: {input_data.output}")
 
-    # End script with pretty output message or structurized data
+    # End a script with a pretty output message or structurized data
     OutputFormatter(input_data, calculated_data, extra_doses, dose_cost).call()
 
 if __name__ == '__main__':
